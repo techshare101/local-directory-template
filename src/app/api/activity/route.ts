@@ -1,7 +1,7 @@
 import { countActivity } from '@/lib/activity'
 
 export async function POST(req: Request) {
-  if (req.headers.get('origin') !== new URL(req.url).origin) return new Response(null,{status:403})
+  if (!['https://isladr.com',new URL(req.url).origin].includes(req.headers.get('origin') || '')) return new Response(null,{status:403})
   const input = await req.json().catch(() => null)
   if (!input || !['en','es'].includes(input.lang) ||
     !(input.event === 'directory' && input.slug === '@villa' ||

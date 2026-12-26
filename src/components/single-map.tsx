@@ -35,6 +35,7 @@ export function SingleMap({
     const el = containerRef.current
     if (!el || mapRef.current) return
 
+    maplibregl.setWorkerUrl(new URL('/isla-map-worker.js',window.location.origin).href)
     const map = new maplibregl.Map({
       container: el,
       style: STYLE,
