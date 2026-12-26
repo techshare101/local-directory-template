@@ -1,4 +1,5 @@
 'use client'
+import { workerPath } from '@/lib/map-worker'
 
 import { useEffect, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
@@ -58,6 +59,7 @@ export function BusinessMap({
   useEffect(() => {
     const el = containerRef.current
     if (!el || mapRef.current) return
+    maplibregl.setWorkerUrl(new URL(workerPath,window.location.origin).href)
     const map = new maplibregl.Map({
       container: el,
       style: STYLE,
