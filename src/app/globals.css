@@ -22,5 +22,13 @@ html {
 body {
   background: #ffffff;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
+
+main form:not([action]) {background:white; padding:clamp(1rem,3vw,2rem);border:1px solid #dce9e5;border-radius:1.25rem;box-shadow:0 12px 36px #093e3510}
+main form label {color:#203f3a;font-weight:500}
+main form :is(input,textarea,select):not([type=checkbox]) {font-size:1rem;min-width:0;max-width:100%;min-height:44px}
+main form button {min-height:44px}
+main :focus-visible {outline:3px solid #0b9480;outline-offset:3px}
+main h1 {overflow-wrap:anywhere}
+@media(max-width:640px){main form select {text-overflow:ellipsis} main form:not([action]) {padding:1rem}}

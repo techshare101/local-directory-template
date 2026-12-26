@@ -1,8 +1,15 @@
+import { getLocale } from '@/lib/server-locale'
 import { SITE } from '@/lib/site.config'
 
 const contactHost = SITE.domain.replace(/^https?:\/\//, '') || 'example.com'
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  if ((await getLocale()) === 'es') return <article className="mx-auto max-w-2xl space-y-5">
+    <h1 className="text-3xl font-semibold">Política de privacidad</h1>
+    <p>Isla DR guarda la información que envías para revisar fichas, gestionar solicitudes y responder consultas. Al enviar una solicitud te pedimos autorización. No vendemos tus datos personales.</p>
+    <p>Contamos por día e idioma las visitas al directorio y a las fichas, las solicitudes de códigos QR y los clics de contacto. Estos contadores no guardan nombres, teléfonos ni identificadores de visitantes.</p>
+    <p>Contacto: privacy@isladr.com</p>
+  </article>
   return (
     <div className="prose prose-slate mx-auto max-w-2xl">
       <h1>Privacy Policy</h1>
@@ -15,6 +22,7 @@ export default function PrivacyPage() {
       </p>
       <h2>How we use it</h2>
       <p>We use submitted information solely to run the directory: display listings, route enquiries, and support our operators. We do not sell personal data.</p>
+      <p>We count directory and listing views, QR requests and contact clicks by day and language. These counters do not store names, phone numbers or visitor identifiers.</p>
       <h2>Consent</h2>
       <p>Enquiries and listings require your explicit consent, captured at the point of submission.</p>
       <h2>Contact</h2>

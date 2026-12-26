@@ -1,3 +1,4 @@
+import { DirectoryActivity } from '@/components/directory-activity'
 import { localizePath } from '@/lib/locale'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -21,7 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     locale,
     data.business.description,
   )
-  return { title: data.business.name, description: desc }
+  const base = 'https://isladr.com'
+  const path = '/business/' + encodeURIComponent(slug)
+  return { title: data.business.name, description: desc, alternates: {
+    canonical: base + localizePath(locale,path), languages: {en:base+path,es:base+'/es'+path}
+  } }
 }
 
 async function getData({ params }: { params: Promise<{ slug: string }> }) {
@@ -109,11 +114,11 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         {/* Main column */}
         <div className="space-y-6">
           {/* Quick answers / about */}
-          <InfoCard title="About">
+          <InfoCard title={locale === 'es' ? 'Información' : 'About'}>
             <p className="text-slate-700">{desc}</p>
             {services.length > 0 && (
               <div className="mt-4">
-                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Services</h4>
+                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{locale === 'es' ? 'Servicios' : 'Services'}</h4>
                 <div className="flex flex-wrap gap-2">
                   {services.map((s) => (
                     <span key={s} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
@@ -146,7 +151,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           {/* Offers */}
           {offers.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">Current Offers & Promotions</h2>
+              <h2 className="text-xl font-bold text-slate-900">{locale === 'es' ? 'Ofertas vigentes' : 'Current offers'}</h2>
               <p className="text-sm text-slate-500">{offers.length} offer{offers.length > 1 ? 's' : ''} available</p>
               <div className="mt-4 space-y-3">
                 {offers.map((o) => (
@@ -172,7 +177,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           {/* Events */}
           {events.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">Events</h2>
+              <h2 className="text-xl font-bold text-slate-900">{locale === 'es' ? 'Eventos' : 'Events'}</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {events.map((ev) => (
                   <Link key={ev.id} href={localizePath(locale, `/events/${ev.id}`)} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
@@ -193,7 +198,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           {/* Posts */}
           {posts.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">Posts</h2>
+              <h2 className="text-xl font-bold text-slate-900">{locale === 'es' ? 'Artículos' : 'Posts'}</h2>
               <div className="mt-4 space-y-3">
                 {posts.map((p) => (
                   <Link key={p.id} href={localizePath(locale, `/blog/${p.id}`)} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
@@ -250,7 +255,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
 
         {/* Side column */}
         <div className="space-y-6">
-          <InfoCard title="Contact">
+          <InfoCard title={locale === 'es' ? 'Contacto' : 'Contact'}>
             <ul className="space-y-2 text-sm text-slate-700">
               {b.phone && (
                 <li className="flex items-center gap-2">
@@ -334,7 +339,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             </Link>
           </section>
 
-          <InfoCard title="Send an enquiry">
+          <DirectoryActivity slug={b.slug} lang={locale} />
+          <InfoCard title={locale === 'es' ? 'Enviar consulta' : 'Send an enquiry'}>
             <p className="mb-3 text-sm text-slate-600">{locale === 'es' ? 'Para cotizaciones, contacta directamente a' : 'For quotes, contact'} {b.name}.</p>
             <EnquiryForm businessId={b.id} businessName={b.name} />
           </InfoCard>

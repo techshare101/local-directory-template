@@ -1,3 +1,4 @@
+import { DirectoryActivity } from '@/components/directory-activity'
 import { province, villa } from '@/lib/destinations'
 import { localizePath } from '@/lib/locale'
 import Link from 'next/link'
@@ -66,6 +67,7 @@ export default async function Directory({ hub = false }: { hub?: boolean }) {
 
   return (
     <div>
+      <DirectoryActivity slug="@villa" lang={locale} />
       {/* ============ Hero band ============ */}
       <section className="relative -mx-4 overflow-hidden bg-emerald-950 sm:-mx-6 lg:-mx-10">
         <div
@@ -282,6 +284,9 @@ export default async function Directory({ hub = false }: { hub?: boolean }) {
             href={localizePath(locale, '/claim')}
             className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400"
           >
+            {locale === 'es' ? 'Reclamar mi negocio' : 'Claim my business'}
+          </Link>
+          <Link href={localizePath(locale, '/add-business')} className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-emerald-900">
             {locale === 'es' ? 'Agregar negocio' : SITE.ctaAddBusiness}
           </Link>
           <Link
