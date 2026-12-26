@@ -3,7 +3,6 @@ import { ArrowLeft, BadgeCheck, Clock, Eye, MapPin, Megaphone, ShieldCheck } fro
 import { FeatureForm } from './FeatureForm'
 import { FEATURED_PLANS } from '@/lib/featured'
 import { SITE } from '@/lib/site.config'
-import { formatSalesWhatsApp, salesWhatsAppHref } from '@/lib/sales-contact'
 
 export const metadata = {
   title: `Get featured in ${SITE.city}`,
@@ -34,8 +33,6 @@ const BENEFITS = [
 ]
 
 export default function FeaturePage() {
-  const wa = salesWhatsAppHref(`Hola, quiero destacar mi negocio en ${SITE.city}. ¿Cómo funciona?`)
-  const waLabel = formatSalesWhatsApp()
 
   return (
     <div className="mx-auto max-w-4xl space-y-12 py-6">
@@ -62,16 +59,9 @@ export default function FeaturePage() {
           >
             Request placement
           </a>
-          {wa && (
-            <a
-              href={wa}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl border border-emerald-500 bg-emerald-950 px-5 py-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:text-white"
-            >
-              WhatsApp us {waLabel}
-            </a>
-          )}
+          <a href={`tel:${SITE.directoryPhone}`} className="rounded-xl border border-emerald-500 bg-emerald-950 px-5 py-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:text-white">
+            Call / Llamar {SITE.directoryPhoneLabel}
+          </a>
           <span className="rounded-xl border border-emerald-800 px-4 py-3 text-sm text-emerald-200">
             ${FEATURED_PLANS.monthly.price}/month · ${FEATURED_PLANS.quarterly.price}/3 months
           </span>

@@ -19,16 +19,16 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308)
   }
 
+  const headers = new Headers(request.headers)
+  headers.set('x-locale', hasLocale(first) ? first : DEFAULT_LOCALE)
   if (hasLocale(first)) {
     // "/es/…": rewrite to the base page, flag ES for the server.
     const url = request.nextUrl.clone()
     url.pathname = pathname.slice(first.length + 1) || '/'
-    const res = NextResponse.rewrite(url)
-    res.headers.set('x-locale', first)
-    return res
+    return NextResponse.rewrite(url, { request: { headers } })
   }
 
-  return NextResponse.next()
+  return NextResponse.next({ request: { headers } })
 }
 
 export const config = {
