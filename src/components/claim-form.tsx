@@ -12,7 +12,7 @@ interface ListingOption {
 
 export function ClaimForm({ listings }: { listings: ListingOption[] }) {
   const es = useLocale().locale === 'es'
-  const preselected = useSearchParams().get('listing') ?? ''
+  const preselected = useSearchParams()?.get('listing') ?? ''
   const [slug, setSlug] = useState(preselected)
   const [contactName, setContactName] = useState('')
   const [phone, setPhone] = useState('')
