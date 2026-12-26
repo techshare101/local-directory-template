@@ -1,3 +1,4 @@
+import { localizePath } from '@/lib/locale'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BadgeCheck, MapPin, Phone, Mail, Globe, Tag, CalendarDays, FileText, Navigation, Clock, Star } from 'lucide-react'
@@ -76,7 +77,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <div className="absolute bottom-0 w-full p-6">
           <div className="flex items-center gap-2">
             <Link
-              href={`/category/${category?.id || ''}`}
+              href={localizePath(locale, `/category/${category?.id || ''}`)}
               className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur hover:bg-white/25"
             >
               {catName}
@@ -91,7 +92,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             {b.name}
             {b.claimed && (
               <span className="flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-semibold text-white">
-                <BadgeCheck size={13} /> Claimed
+                <BadgeCheck size={13} /> {locale === 'es' ? 'Perfil reclamado' : 'Claimed'}
               </span>
             )}
             {isFeatured(b) && (
@@ -174,13 +175,13 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
               <h2 className="text-xl font-bold text-slate-900">Events</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {events.map((ev) => (
-                  <Link key={ev.id} href={`/events/${ev.id}`} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
+                  <Link key={ev.id} href={localizePath(locale, `/events/${ev.id}`)} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
                     {ev.cover && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={ev.cover} alt={ev.title} className="h-16 w-24 rounded-lg object-cover" />
                     )}
                     <div>
-                      <div className="flex items-center gap-1 text-xs text-slate-500"><CalendarDays size={12} /> {new Date(ev.starts_at).toLocaleDateString()}</div>
+                      <div className="flex items-center gap-1 text-xs text-slate-500"><CalendarDays size={12} /> {new Date(ev.starts_at).toLocaleDateString(locale === "es" ? "es-DO" : "en-US")}</div>
                       <div className="text-sm font-semibold text-slate-900">{ev.title}</div>
                     </div>
                   </Link>
@@ -195,7 +196,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
               <h2 className="text-xl font-bold text-slate-900">Posts</h2>
               <div className="mt-4 space-y-3">
                 {posts.map((p) => (
-                  <Link key={p.id} href={`/blog/${p.id}`} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
+                  <Link key={p.id} href={localizePath(locale, `/blog/${p.id}`)} className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-emerald-500">
                     {p.cover && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.cover} alt={p.title} className="h-16 w-24 rounded-lg object-cover" />
@@ -326,7 +327,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
                 : 'Reach local customers browsing Villa Isabela listings.'}
             </p>
             <Link
-              href="/pricing"
+              href={localizePath(locale, '/pricing')}
               className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline"
             >
               {locale === 'es' ? 'Anunciar en este espacio →' : 'Advertise in this spot →'}
@@ -334,21 +335,21 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           </section>
 
           <InfoCard title="Send an enquiry">
-            <p className="mb-3 text-sm text-slate-600">Contact {b.name} directly for quotes or questions.</p>
+            <p className="mb-3 text-sm text-slate-600">{locale === 'es' ? 'Para cotizaciones, contacta directamente a' : 'For quotes, contact'} {b.name}.</p>
             <EnquiryForm businessId={b.id} businessName={b.name} />
           </InfoCard>
 
           {!b.claimed && (
             <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-              <h2 className="text-lg font-bold text-slate-900">Is this your business?</h2>
+              <h2 className="text-lg font-bold text-slate-900">{locale === 'es' ? '¿Es tu negocio?' : 'Is this your business?'}</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Claim it for free to control your real information — phone, hours, WhatsApp and location.
+                {locale === 'es' ? 'Reclámalo gratis para actualizar tu teléfono, horario, WhatsApp y ubicación.' : 'Claim it for free to control your real information — phone, hours, WhatsApp and location.'}
               </p>
               <Link
-                href={`/claim?listing=${b.slug}`}
+                href={localizePath(locale, `/claim?listing=${b.slug}`)}
                 className="mt-4 inline-block rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
               >
-                Claim this business
+                {locale === 'es' ? 'Reclamar este negocio' : 'Claim this business'}
               </Link>
             </section>
           )}
