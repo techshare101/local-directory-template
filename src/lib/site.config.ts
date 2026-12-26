@@ -26,10 +26,10 @@ export const SITE = {
   domain: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
 
   // ---- sales contact ------------------------------------------------------
-  // Digits only (country code included). Set NEXT_PUBLIC_SALES_WHATSAPP per
-  // deployment. Empty string hides every WhatsApp CTA instead of shipping a
-  // dead link.
-  salesWhatsApp: process.env.NEXT_PUBLIC_SALES_WHATSAPP || '',
+  // Directory voice line only. Never reuse the legacy work WhatsApp setting.
+  salesWhatsApp: '',
+  callRail: '+16127126725',
+  callRailLabel: '+1 (612) 712-6725',
 
   // ---- schema / data ------------------------------------------------------
   // Every table this app reads/writes is `<tablePrefix><table>`. Set it per

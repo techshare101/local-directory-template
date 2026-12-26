@@ -1,3 +1,4 @@
+import { localizePath } from '@/lib/locale'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
 import { getHome, getFeatured } from '@/lib/data'
@@ -5,7 +6,6 @@ import { CATEGORY_ORDER } from '@/lib/directory'
 import { SITE } from '@/lib/site.config'
 import { CategoryIcon } from '@/components/icons'
 import { getLocale, pick } from '@/lib/server-locale'
-import { salesWhatsAppHref } from '@/lib/sales-contact'
 import type { Business } from '@/lib/database.types'
 
 export const dynamic = 'force-dynamic'
@@ -66,39 +66,25 @@ export default async function Home() {
   return (
     <div>
       {/* ============ Hero band ============ */}
-      <section className="relative -mx-4 overflow-hidden bg-emerald-950 sm:-mx-6 lg:-mx-10">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: `url(${SITE.heroImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="relative px-6 py-16 text-white sm:px-10 sm:py-24">
-          <h1 className="max-w-xl text-3xl font-bold leading-tight sm:text-5xl">
-            {SITE.heroHeadline}
-          </h1>
-          <p className="mt-3 max-w-lg text-emerald-100">
-            {SITE.heroSubtitle}
-          </p>
-          <form action="/search" className="mt-6 flex max-w-xl gap-2">
-            <div className="relative flex-1">
-              <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                name="q"
-                placeholder={SITE.searchPlaceholder}
-                className="w-full rounded-xl border-0 bg-white py-3 pl-10 pr-4 text-slate-900 placeholder:text-slate-400"
-              />
-            </div>
-            <button className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400">
-              Search
-            </button>
+      <section className="coast -mx-4 -mt-6 sm:-mx-6 lg:-mx-10" style={{backgroundImage: `linear-gradient(95deg,rgba(3,39,43,.97),rgba(4,47,50,.79) 43%,rgba(3,39,43,.18)),url(${SITE.heroImage})`}}>
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-amber-200">Puerto Plata · {locale === 'es' ? 'República Dominicana' : SITE.country}</p>
+          <h1 className="mt-5">{locale === 'es' ? 'Descubre' : 'Explore'} <em>{SITE.city}</em></h1>
+          <p className="mt-5 max-w-lg text-lg text-teal-50">{locale === 'es' ? 'Encuentra dónde comer, dónde alojarte y qué hacer en la costa norte.' : 'Find a place to eat, a room for the night or your next stop on the north coast.'}</p>
+          <form action={localizePath(locale, '/search')} className="mt-8 flex max-w-xl items-center rounded-2xl bg-white p-2 shadow-xl">
+            <Search size={20} className="ml-2 shrink-0 text-teal-800" />
+            <input name="q" aria-label={locale === 'es' ? 'Buscar negocios' : 'Search businesses'} placeholder={locale === 'es' ? 'Hoteles, cafés, farmacias…' : 'Hotels, cafés, pharmacies…'} className="min-w-0 flex-1 px-3 py-3 text-slate-900" />
+            <button className="rounded-xl bg-amber-200 px-4 py-3 font-semibold text-teal-950 hover:bg-amber-300">{locale === 'es' ? 'Buscar' : 'Search'}</button>
           </form>
-          <div className="mt-10 grid grid-cols-3 gap-6">
-            <Stat value={`${businesses.length}+`} label="Local businesses" />
-            <Stat value={SITE.statSuburbsValue} label={SITE.statSuburbsLabel} />
-            <Stat value={`${categories.length}`} label="Categories" />
+          <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium underline underline-offset-4">
+            <Link href={localizePath(locale, '/map')}>{locale === 'es' ? 'Ver mapa' : 'Open map'}</Link>
+            <Link href={localizePath(locale, '/events')}>{locale === 'es' ? 'Próximos eventos' : 'Upcoming events'}</Link>
+            <Link href={localizePath(locale, '/blog')}>{locale === 'es' ? 'Guía local' : 'Local guide'}</Link>
+          </div>
+          <div className="mt-9 grid max-w-lg grid-cols-3 gap-3 border-t border-white/25 pt-5">
+            <Stat value={String(businesses.length)} label={locale === 'es' ? 'Negocios' : 'Businesses'} />
+            <Stat value={SITE.statSuburbsValue} label={locale === 'es' ? 'Zonas' : 'Areas'} />
+            <Stat value={String(categories.length)} label={locale === 'es' ? 'Categorías' : 'Categories'} />
           </div>
         </div>
       </section>
@@ -106,11 +92,11 @@ export default async function Home() {
       {/* ============ Categories (white zone) ============ */}
       <section className={BAND}>
         <SectionHead
-          eyebrow="Browse"
-          title={SITE.browseByCategoryTitle}
-          subtitle={SITE.browseByCategorySubtitle}
-          allHref="/categories"
-          allLabel={SITE.browseAllLabel}
+          eyebrow={locale === 'es' ? 'Explorar' : "Browse"}
+          title={locale === 'es' ? 'Explora por categoría' : SITE.browseByCategoryTitle}
+          subtitle={locale === 'es' ? 'Encuentra los servicios que necesitas.' : SITE.browseByCategorySubtitle}
+          allHref={localizePath(locale, '/categories')}
+          allLabel={locale === 'es' ? 'Ver todas' : SITE.browseAllLabel}
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {orderedCategories
@@ -118,15 +104,15 @@ export default async function Home() {
             .map((c) => (
             <Link
               key={c.id}
-              href={`/category/${c.id}`}
-              className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/5"
+              href={localizePath(locale, `/category/${c.id}`)}
+              className="category-tile group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/5"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition group-hover:bg-emerald-50 group-hover:text-emerald-600">
                 <CategoryIcon id={c.icon || 'map-pin'} className="h-5 w-5" />
               </span>
               <span className="flex flex-col">
                 <span className="text-sm font-semibold text-slate-900">{pick({ en: c.name_en, es: c.name_es }, locale, c.name)}</span>
-                <span className="text-xs text-slate-500">{counts[c.id] || 0} listings</span>
+                <span className="text-xs text-slate-500">{counts[c.id] || 0} {locale === 'es' ? 'fichas' : 'listings'}</span>
               </span>
             </Link>
           ))}
@@ -139,19 +125,18 @@ export default async function Home() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <span className="inline-block rounded-full bg-amber-300/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                Featured · Sponsored
+                {locale === 'es' ? 'Destacados · Publicidad' : 'Featured · Sponsored'}
               </span>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Featured this month</h2>
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">{locale === 'es' ? 'Destacados del mes' : 'Featured this month'}</h2>
               <p className="mt-1 max-w-2xl text-sm text-emerald-200">
-                Local businesses that paid for placement. Paid spots are always labelled — they never change
-                ratings or reviews.
+                {locale === 'es' ? 'Estos negocios pagaron por aparecer aquí. Esto no afecta las reseñas ni las calificaciones.' : 'Paid placements do not affect ratings or reviews.'}
               </p>
             </div>
             <Link
-              href="/feature"
+              href={localizePath(locale, '/feature')}
               className="rounded-full border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-100 transition hover:border-emerald-400 hover:text-white"
             >
-              Get featured →
+              {locale === 'es' ? 'Destaca tu negocio →' : 'Get featured →'}
             </Link>
           </div>
           <div className="grid gap-4">
@@ -166,11 +151,11 @@ export default async function Home() {
       {fresh.length > 0 && (
         <section className={`${BAND} bg-emerald-50/60`}>
           <SectionHead
-            eyebrow="Just added"
-            title={SITE.freshTitle}
-            subtitle={SITE.freshSubtitle}
-            allHref="/search"
-            allLabel={SITE.freshAllLabel}
+            eyebrow={locale === 'es' ? 'Recién agregados' : "Just added"}
+            title={locale === 'es' ? 'Nuevos en Villa Isabela' : SITE.freshTitle}
+            subtitle={locale === 'es' ? 'Últimos negocios agregados al directorio.' : SITE.freshSubtitle}
+            allHref={localizePath(locale, '/search')}
+            allLabel={locale === 'es' ? 'Ver todos' : SITE.freshAllLabel}
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {fresh.map((b) => (
@@ -184,17 +169,17 @@ export default async function Home() {
       {posts.length > 0 && (
         <section className={BAND}>
           <SectionHead
-            eyebrow="Stories"
-            title={SITE.spotlightTitle}
-            subtitle={SITE.spotlightSubtitle}
-            allHref="/blog"
-            allLabel={SITE.spotlightAllLabel}
+            eyebrow={locale === 'es' ? 'Historias' : "Stories"}
+            title={locale === 'es' ? 'Guía local' : SITE.spotlightTitle}
+            subtitle={locale === 'es' ? 'Noticias y consejos de Villa Isabela.' : SITE.spotlightSubtitle}
+            allHref={localizePath(locale, '/blog')}
+            allLabel={locale === 'es' ? 'Ver artículos' : SITE.spotlightAllLabel}
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 3).map((p) => (
               <Link
                 key={p.id}
-                href={`/blog/${p.id}`}
+                href={localizePath(locale, `/blog/${p.id}`)}
                 className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/10"
               >
                 {p.cover ? (
@@ -226,17 +211,17 @@ export default async function Home() {
       {upcomingEvents.length > 0 && (
         <section className={`${BAND} bg-emerald-50/60`}>
           <SectionHead
-            eyebrow="What's on"
-            title={SITE.eventsTitle}
-            subtitle={SITE.eventsSubtitle}
-            allHref="/events"
-            allLabel={SITE.eventsAllLabel}
+            eyebrow={locale === 'es' ? 'Agenda' : "What's on"}
+            title={locale === 'es' ? 'Próximos eventos' : SITE.eventsTitle}
+            subtitle={locale === 'es' ? 'Descubre qué hacer en la zona.' : SITE.eventsSubtitle}
+            allHref={localizePath(locale, '/events')}
+            allLabel={locale === 'es' ? 'Ver eventos' : SITE.eventsAllLabel}
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {upcomingEvents.slice(0, 6).map((ev) => (
               <Link
                 key={ev.id}
-                href={`/events/${ev.id}`}
+                href={localizePath(locale, `/events/${ev.id}`)}
                 className="group overflow-hidden rounded-2xl border border-emerald-100 bg-white transition hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/10"
               >
                 {ev.cover ? (
@@ -265,34 +250,26 @@ export default async function Home() {
 
       {/* ============ Owner CTA band (dark bookend) ============ */}
       <section className="-mx-4 bg-emerald-950 px-4 py-14 text-center text-white sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
-        <h2 className="text-2xl font-bold sm:text-3xl">Are you a local business owner?</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">{locale === 'es' ? '¿Tienes un negocio en la zona?' : 'Are you a local business owner?'}</h2>
         <p className="mx-auto mt-2 max-w-xl text-emerald-100">
-          Claim your free profile to manage your listing, keep your details up to date, and post
-          events — free, no credit card.
+          {locale === 'es' ? 'Reclama tu perfil gratis para actualizar tus datos y publicar eventos sin tarjeta de crédito.' : 'Claim your free profile to update your details and post events. No credit card required.'}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/claim"
+            href={localizePath(locale, '/claim')}
             className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400"
           >
-            {SITE.ctaAddBusiness}
+            {locale === 'es' ? 'Agregar negocio' : SITE.ctaAddBusiness}
           </Link>
           <Link
-            href="/search"
+            href={localizePath(locale, '/search')}
             className="rounded-xl border border-emerald-700 px-6 py-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-500 hover:text-white"
           >
-            Search the directory
+            {locale === 'es' ? 'Buscar en el directorio' : 'Search the directory'}
           </Link>
-          {salesWhatsAppHref(`Hola, soy dueño de un negocio en ${SITE.city} y quiero reclamar mi ficha.`) && (
-            <a
-              href={salesWhatsAppHref(`Hola, soy dueño de un negocio en ${SITE.city} y quiero reclamar mi ficha.`)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl border border-emerald-700 px-6 py-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-500 hover:text-white"
-            >
-              WhatsApp us
-            </a>
-          )}
+          <a href={`tel:${SITE.callRail}`} className="rounded-full border border-white/50 px-5 py-3 text-sm font-semibold text-white">
+            {locale === 'es' ? 'Llamar al directorio' : 'Call the directory'} · {SITE.callRailLabel}
+          </a>
         </div>
       </section>
     </div>
@@ -312,7 +289,7 @@ function FeaturedTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
   const ddesc = pick({ en: b.description_en, es: b.description_es }, locale, b.description)
   return (
     <Link
-      href={`/business/${b.slug}`}
+      href={localizePath(locale, `/business/${b.slug}`)}
       className="group flex flex-col overflow-hidden rounded-2xl bg-white transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/30 sm:flex-row"
     >
       <div className="relative sm:w-72 sm:shrink-0">
@@ -327,7 +304,7 @@ function FeaturedTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
           </div>
         )}
         <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-950">
-          Sponsored
+          {locale === 'es' ? 'Patrocinado' : 'Sponsored'}
         </span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
@@ -337,7 +314,7 @@ function FeaturedTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
           {b.address && <span>{b.address}</span>}
           {b.featured_until && (
             <span className="text-slate-400">
-              Featured through{' '}
+              {locale === 'es' ? 'Destacado hasta ' : 'Featured through '}
               {new Date(b.featured_until).toLocaleDateString(locale === 'es' ? 'es-DO' : 'en-US', {
                 month: 'short',
                 day: 'numeric',
@@ -346,7 +323,7 @@ function FeaturedTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
           )}
         </div>
         <span className="mt-4 inline-flex w-fit items-center gap-1 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-          View profile →
+          {locale === 'es' ? 'Ver perfil →' : 'View profile →'}
         </span>
       </div>
     </Link>
@@ -357,7 +334,7 @@ function BusinessTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
   const ddesc = pick({ en: b.description_en, es: b.description_es }, locale, b.description)
   return (
     <Link
-      href={`/business/${b.slug}`}
+      href={localizePath(locale, `/business/${b.slug}`)}
       className="group overflow-hidden rounded-2xl border border-emerald-100 bg-white transition hover:-translate-y-1 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/10"
     >
       {b.image_hero && (
@@ -373,7 +350,7 @@ function BusinessTile({ b, locale }: { b: Business; locale: 'en' | 'es' }) {
           )}
           <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
             <h3 className="truncate text-sm font-semibold text-slate-900">{b.name}</h3>
-            {b.claimed && <span className="shrink-0 text-[11px] font-semibold text-emerald-700">Claimed</span>}
+            {b.claimed && <span className="shrink-0 text-[11px] font-semibold text-emerald-700">{locale === 'es' ? 'Perfil reclamado' : 'Claimed'}</span>}
           </div>
         </div>
         <p className="mt-1.5 line-clamp-2 text-xs text-slate-500">{ddesc}</p>

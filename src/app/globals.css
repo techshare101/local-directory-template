@@ -22,5 +22,22 @@ html {
 body {
   background: #ffffff;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+body { background:#faf9f4; color:#102f32 }
+header > div, footer > div { max-width: 88rem; margin-inline:auto }
+.coast { background-color:#063e40; background-size:cover; background-position:center; color:white }
+.coast h1, main h1, main section h2 { font-family: Georgia, serif; letter-spacing:-.035em; font-weight:500 }
+.coast h1 { font-size:clamp(2.85rem,7vw,6.4rem); line-height:.96 }
+.coast em { display:block; color:#fff3cf }
+main section h2 { font-size:clamp(1.9rem,3vw,2.7rem); line-height:1.12 }
+main > div > section:not(.coast) { padding-inline:max(1.25rem, (100% - 74rem)/2) }
+.category-tile { height:100%; border-color:#e4e6de; border-radius:1rem; box-shadow:0 4px 16px #123a3606 }
+.category-tile > span:first-child { border-radius:50%; background:#e2f3ed; color:#125b54 }
+.category-tile:nth-child(3n+2) > span:first-child { background:#fff0d2; color:#875424 }
+:focus-visible { outline:3px solid #138788; outline-offset:3px }
+@media(max-width:640px){
+ .category-tile { flex-direction:column; align-items:flex-start; padding:.85rem; overflow-wrap:anywhere }
+ .coast { background-position:60% center }
 }

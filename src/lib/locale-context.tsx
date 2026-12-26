@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
-import { DEFAULT_LOCALE, hasLocale, localizePath, type Locale } from '@/lib/locale'
+import { DEFAULT_LOCALE, hasLocale, stripLocale, localizePath, type Locale } from '@/lib/locale'
 
 // URL-based locale. English (default) is unprefixed: "/", "/search".
 // Spanish lives at "/es/…". The toggle navigates to the localized path so
@@ -56,8 +56,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       listeners.forEach((n) => n())
       // Navigate to the localized URL so SSR content flips.
       if (next !== locale && typeof window !== 'undefined') {
-        const path = localizePath(next, pathname || '/')
-        window.location.href = path
+        const path = localizePath(next, stripLocale(pathname || '/'))
+        window.location.href = path + window.location.search + window.location.hash
       }
     },
     [locale, pathname],

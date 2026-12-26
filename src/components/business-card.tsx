@@ -1,3 +1,4 @@
+import { localizePath } from '@/lib/locale'
 import Link from 'next/link'
 import { BadgeCheck } from 'lucide-react'
 import type { Business } from '@/lib/database.types'
@@ -8,7 +9,7 @@ export function BusinessCard({ b, locale = 'en' }: { b: Business; locale?: Local
   const desc = locale === 'es' ? b.description_es || b.description : b.description
   return (
     <Link
-      href={`/business/${b.slug}`}
+      href={localizePath(locale, `/business/${b.slug}`)}
       className="group block overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-emerald-500 hover:shadow-sm"
     >
       {b.image_hero && (
@@ -22,7 +23,7 @@ export function BusinessCard({ b, locale = 'en' }: { b: Business; locale?: Local
       <div className="p-4">
         {isFeatured(b) && (
           <span className="mb-2 inline-block rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-950">
-            Sponsored
+            {locale === 'es' ? 'Patrocinado' : 'Sponsored'}
           </span>
         )}
         <div className="flex items-center justify-between gap-2">
@@ -31,7 +32,7 @@ export function BusinessCard({ b, locale = 'en' }: { b: Business; locale?: Local
           </h3>
           {b.claimed && (
             <span className="flex items-center gap-1 text-[11px] font-medium text-emerald-700">
-              <BadgeCheck size={14} /> Claimed
+              <BadgeCheck size={14} /> {locale === 'es' ? 'Perfil reclamado' : 'Claimed'}
             </span>
           )}
         </div>
