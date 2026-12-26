@@ -18,12 +18,12 @@ const envPrefix = process.env.NEXT_PUBLIC_DIRECTORY_TABLE_PREFIX
 
 export const SITE = {
   // ---- identity -----------------------------------------------------------
-  shortName: 'Isabela Directory', // header brand
-  name: 'Villa Isabela Directory', // full / legal-ish name
+  shortName: 'Isla DR', // header brand
+  name: 'Isla DR', // full / legal-ish name
   city: 'Villa Isabela',
   country: 'Dominican Republic',
   region: 'Puerto Plata Province, Dominican Republic', // footer / SEO area
-  domain: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  domain: 'https://isladr.com',
 
   // ---- sales contact ------------------------------------------------------
   // Voice only. Keep the retired directory WhatsApp setting disabled.

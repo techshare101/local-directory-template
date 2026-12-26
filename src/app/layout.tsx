@@ -26,10 +26,10 @@ export const metadata: Metadata = {
   description: SEO.description,
   keywords: SEO.keywords,
   manifest: '/manifest.webmanifest',
-  applicationName: 'Isabela Directory',
+  applicationName: 'Isla DR',
   appleWebApp: {
     capable: true,
-    title: 'Isabela',
+    title: 'Isla DR',
     statusBarStyle: 'default',
   },
   icons: {
