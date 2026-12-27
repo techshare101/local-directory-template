@@ -60,8 +60,9 @@ export default function FeaturePage() {
             Request placement
           </a>
           <a href={`tel:${SITE.directoryPhone}`} className="rounded-xl border border-emerald-500 bg-emerald-950 px-5 py-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:text-white">
-            Call / Llamar {SITE.directoryPhoneLabel}
+            RD · {SITE.directoryPhoneLabel}
           </a>
+          <a href={`https://wa.me/${SITE.directoryPhone.slice(1)}`} className="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800" target="_blank" rel="noopener noreferrer">WhatsApp · Isla DR</a>
           <span className="rounded-xl border border-emerald-800 px-4 py-3 text-sm text-emerald-200">
             ${FEATURED_PLANS.monthly.price}/month · ${FEATURED_PLANS.quarterly.price}/3 months
           </span>

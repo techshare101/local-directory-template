@@ -296,8 +296,9 @@ export default async function Directory({ hub = false }: { hub?: boolean }) {
             {locale === 'es' ? 'Buscar en el directorio' : 'Search the directory'}
           </Link>
           <a href={`tel:${SITE.directoryPhone}`} className="rounded-full border border-white/50 px-5 py-3 text-sm font-semibold text-white">
-            {locale === 'es' ? 'Llamar al directorio' : 'Call the directory'} · {SITE.directoryPhoneLabel}
+            {locale === 'es' ? 'Llamar en RD' : 'Call in the DR'} · {SITE.directoryPhoneLabel}
           </a>
+          <a href={`https://wa.me/${SITE.directoryPhone.slice(1)}`} className="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800" target="_blank" rel="noopener noreferrer">WhatsApp · Isla DR</a>
         </div>
       </section>
     </div>
