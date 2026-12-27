@@ -1,3 +1,4 @@
+import { ContactMetrics } from '@/components/contact-metrics'
 import { getLocale } from '@/lib/server-locale'
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   },
   description: SEO.description,
   keywords: SEO.keywords,
+  verification: { google: process.env.ISLADR_GOOGLE_VERIFICATION },
   manifest: '/manifest.webmanifest',
   applicationName: 'Isla DR',
   appleWebApp: {
@@ -63,6 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <PwaInstall />
+          <ContactMetrics />
         </LocaleProvider>
       </body>
     </html>

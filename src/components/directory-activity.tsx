@@ -14,7 +14,7 @@ export function DirectoryActivity({slug,lang}:{slug:string;lang:string}) {
     function click(e:MouseEvent) {
       if (!(e.target instanceof Element)) return
       const link = e.target.closest<HTMLAnchorElement>('main a[href]')
-      if (!link || slug === '@villa' || link.href === 'tel:' + SITE.directoryPhone) return
+      if (!link || slug === '@villa' || [SITE.directoryPhone,SITE.usPhone].some(n => link.href === 'tel:' + n || (link.hostname === 'wa.me' && link.pathname === '/' + n.slice(1)))) return
       if (link.protocol === 'tel:') record('phone')
       else if (link.hostname === 'wa.me') record('whatsapp')
       else if (link.hostname === 'www.google.com' && link.pathname.startsWith('/maps')) record('directions')

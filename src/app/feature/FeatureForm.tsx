@@ -1,4 +1,6 @@
 'use client'
+import { trackDirectory } from '@/components/contact-metrics'
+
 
 import { useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
@@ -26,6 +28,7 @@ export function FeatureForm() {
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Something went wrong')
       setState('done')
+      trackDirectory('feature_inquiry')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
       setState('idle')

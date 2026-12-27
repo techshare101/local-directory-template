@@ -26,10 +26,12 @@ export const SITE = {
   domain: 'https://isladr.com',
 
   // ---- sales contact ------------------------------------------------------
-  // Voice only. Keep the retired directory WhatsApp setting disabled.
+  // Dedicated Dominican directory line. Never use personal forwarding destinations here.
   salesWhatsApp: '',
-  directoryPhone: '+16127126725',
-  directoryPhoneLabel: '+1 (612) 712-6725',
+  usPhone: '+16127126725',
+  usPhoneLabel: '+1 (612) 712-6725',
+  directoryPhone: '+18098356322',
+  directoryPhoneLabel: '+1 (809) 835-6322',
 
   // ---- schema / data ------------------------------------------------------
   // Every table this app reads/writes is `<tablePrefix><table>`. Set it per
